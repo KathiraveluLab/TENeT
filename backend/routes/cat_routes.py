@@ -2,6 +2,7 @@
 API routes for Community Access Tier (CAT) data management
 """
 from database.models import CATRegion, CATDataPoint, HealthcareSite, CensusIncome, BroadbandCoverage
+from functools import wraps
 from flask import Blueprint, request, jsonify, current_app
 from sqlalchemy.orm import defer
 from werkzeug.utils import secure_filename
@@ -48,6 +49,21 @@ os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 def allowed_file(filename):
     return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
+
+
+def write_api_enabled():
+    """Write routes are off unless TENET_ENABLE_WRITE_API=1 is set."""
+    return os.getenv('TENET_ENABLE_WRITE_API', '0') == '1'
+
+
+def write_api_required(view):
+    """Return 403 for a write route while the write API is disabled."""
+    @wraps(view)
+    def wrapper(*args, **kwargs):
+        if not write_api_enabled():
+            return jsonify({'error': 'Write API is disabled'}), 403
+        return view(*args, **kwargs)
+    return wrapper
 
 
 def _to_float_or_none(value):
@@ -714,6 +730,7 @@ def get_data_points():
 
 # Upload endpoints
 @cat_bp.route('/upload', methods=['POST'])
+@write_api_required
 def upload_file():
     """Upload CSV or GeoJSON file"""
     try:
@@ -832,6 +849,7 @@ def get_gating_rules():
 
 
 @cat_bp.route('/gating/rules', methods=['POST'])
+@write_api_required
 def create_gating_rule():
     """Create a new gating rule"""
     try:
@@ -1105,6 +1123,7 @@ def get_healthcare_sites():
 
 
 @cat_bp.route('/healthcare-sites', methods=['POST'])
+@write_api_required
 def create_healthcare_site():
     """Create a new healthcare site"""
     db = SessionLocal()

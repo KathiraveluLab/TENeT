@@ -12,6 +12,7 @@ services:
       DB_TYPE: "${DB_TYPE:-sqlite}"
       DB_PATH: "${DB_PATH:-/app/data/tenet.db}"
       CORS_ALLOWED_ORIGINS: "${CORS_ALLOWED_ORIGINS:-}"
+      TENET_ENABLE_WRITE_API: "${TENET_ENABLE_WRITE_API:-0}"
       WEB_CONCURRENCY: "${WEB_CONCURRENCY:-2}"
       GUNICORN_THREADS: "${GUNICORN_THREADS:-4}"
     healthcheck:
