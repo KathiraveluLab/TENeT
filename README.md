@@ -198,6 +198,7 @@ Copy `.env.example` to `.env` before starting the stack. Common options are:
 | `DB_PATH` | `/app/data/tenet.db` | SQLite path inside the backend container |
 | `FLASK_DEBUG` | `0` | Enable only for local debugging |
 | `CORS_ALLOWED_ORIGINS` | empty | Comma-separated allowed cross-origin frontend URLs |
+| `TENET_ENABLE_WRITE_API` | `0` | Set to `1` to allow the upload, gating rule and healthcare site write routes |
 | `VITE_API_BASE_URL` | `/api/cat` | API base embedded in the frontend build |
 | `WEB_CONCURRENCY` | `2` | Gunicorn worker count |
 | `GUNICORN_THREADS` | `4` | Threads per Gunicorn worker |

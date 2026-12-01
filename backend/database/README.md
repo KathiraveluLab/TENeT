@@ -63,6 +63,7 @@ Default local backend URL is `http://localhost:5001`. Core database-backed endpo
 - **Data points & uploads:** `GET /api/cat/data-points`, `POST /api/cat/upload`
 - **Gating rules & stats:** `GET /api/cat/gating/rules`, `POST /api/cat/gating/rules`, `POST /api/cat/gating/check`, `GET /api/cat/statistics`, `GET /api/cat/data-gaps`
 - **Telehealth, healthcare & scenarios:** `GET /api/cat/telehealth-status/all`, `GET /api/cat/healthcare`, `GET /api/cat/healthcare/summary`, `POST /api/cat/scenarios/preview`
+- **Write routes:** `POST /api/cat/upload`, `POST /api/cat/gating/rules` and `POST /api/cat/healthcare-sites` return 403 unless `TENET_ENABLE_WRITE_API=1` is set
 - **Performance & affordability:** `GET /api/cat/performance`, `GET /api/cat/performance/summary`, `GET /api/cat/performance/gaps`, `GET /api/cat/performance/affordability`
 
 ### Gating rule validation example

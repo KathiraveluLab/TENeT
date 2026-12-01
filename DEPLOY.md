@@ -34,6 +34,7 @@ Backend:
 | `DB_TYPE` | `sqlite` | Current database backend |
 | `DB_PATH` | `/app/data/tenet.db` | SQLite path inside backend container |
 | `CORS_ALLOWED_ORIGINS` | `https://tenet.example.org` | Comma-separated frontend origins |
+| `TENET_ENABLE_WRITE_API` | `0` | Keep `0` for the public demo; `1` enables the write routes |
 | `PORT` | platform-provided or `5001` | Gunicorn bind port outside Docker |
 | `WEB_CONCURRENCY` | `2` | Gunicorn worker processes |
 | `GUNICORN_THREADS` | `4` | Request threads per worker |
