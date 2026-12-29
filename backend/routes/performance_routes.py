@@ -158,16 +158,26 @@ def get_performance():
                         OoklaPerformance.centroid_lon <= -165.0
                     ),
                     # Northern Alaska (above 60°N) - 141st meridian border.
+                    # The west limit keeps Wales and Little Diomede and leaves out
+                    # Russia, which starts at about 168.98°W in the Bering Strait.
                     and_(
                         OoklaPerformance.centroid_lat > 60.0,
-                        OoklaPerformance.centroid_lon >= -168.0,
+                        OoklaPerformance.centroid_lon >= -168.97,
                         OoklaPerformance.centroid_lon <= -141.0
                     ),
-                    # Southern Alaska / Panhandle (below 60°N)
+                    # St. Lawrence Island (Gambell and Savoonga)
+                    and_(
+                        OoklaPerformance.centroid_lat >= 62.9,
+                        OoklaPerformance.centroid_lat <= 63.9,
+                        OoklaPerformance.centroid_lon >= -172.0,
+                        OoklaPerformance.centroid_lon <= -168.0
+                    ),
+                    # Southern Alaska / Panhandle (below 60°N), including the
+                    # Pribilof Islands (St. Paul and St. George)
                     and_(
                         OoklaPerformance.centroid_lat >= 54.0,
                         OoklaPerformance.centroid_lat <= 60.0,
-                        OoklaPerformance.centroid_lon >= -168.0,
+                        OoklaPerformance.centroid_lon >= -171.0,
                         OoklaPerformance.centroid_lon <= -130.0
                     )
                 ),
